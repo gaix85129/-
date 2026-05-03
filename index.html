@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>開運おみくじアプリ</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .app-card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+        }
+        h1 { color: #333; font-size: 1.5rem; margin-bottom: 20px; }
+        .result-box {
+            margin: 20px 0;
+            min-height: 180px; /* メッセージ分、少し高さを確保 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .fortune-text {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #e63946;
+            margin: 10px 0;
+            animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .message-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+        .btn {
+            background: #1e90ff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            width: 100%;
+        }
+        .btn:hover { background: #007bff; transform: scale(1.02); }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <h1>開運おみくじ</h1>
+
+        <div class="result-box">
+            {% if result %}
+                <p>あなたの運勢は…</p>
+                <p class="fortune-text">{{ result }}</p>
+
+                <div class="message-text">
+                    {% if result == "大吉" %}
+                        <p>今日は最高の一日になるでしょう！</p>
+                    {% elif result == "中吉" %}
+                        <p>今日はまずまずの一日になりそうです。</p>
+                    {% elif result == "小吉" %}
+                        <p>今日は少し良いことがあるかもしれません。</p>
+                    {% else %}
+                        <p>今日はあまり良くない一日になりそうです。</p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p>ボタンを押して<br>今日の運勢を占おう！</p>
+            {% endif %}
+        </div>
+
+        <form method="POST">
+            {% if result %}
+                <button type="submit" class="btn">もう一度引く</button>
+                <div style="margin-top: 15px;">
+                    <a href="/" style="color: #888; text-decoration: none; font-size: 0.8rem;">リセット</a>
+                </div>
+            {% else %}
+                <button type="submit" class="btn">おみくじを引く</button>
+            {% endif %}
+        </form>
+    </div>
+
+</body>
+</html> 
